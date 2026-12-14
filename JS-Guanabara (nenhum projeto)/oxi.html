@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal Interno - RH</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .caixa {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    h2 {
+      color: #1f2937;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 0 10px;
+    }
+    #btnSim {
+      background-color: #2563eb;
+      color: white;
+      position: relative;
+      transition: 0.1s;
+    }
+    #btnNao {
+      background-color: #e5e7eb;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caixa">
+    <h2 id="titulo">Solicitação: Posso ir embora mais cedo hoje?</h2>
+    <button id="btnSim">Aprovar</button>
+    <button id="btnNao">Recusar</button>
+  </div>
+
+  <script>
+    const btnSim = document.getElementById('btnSim');
+    const btnNao = document.getElementById('btnNao');
+    const titulo = document.getElementById('titulo');
+
+    let tentativas = 0;
+    const frases = [
+      "Opa, quase!",
+      "Erro 404: Vontade de trabalhar não encontrada.",
+      "Tenta mais rápido...",
+      "O sistema não permite essa ação.",
+      "Calma lá, falta pouco pro fim do expediente!"
+    ];
+
+    btnSim.addEventListener('mouseover', () => {
+      const larguraMax = window.innerWidth - 150;
+      const alturaMax = window.innerHeight - 80;
+
+      const x = Math.floor(Math.random() * larguraMax);
+      const y = Math.floor(Math.random() * alturaMax);
+
+      btnSim.style.position = 'fixed';
+      btnSim.style.left = x + 'px';
+      btnSim.style.top = y + 'px';
+
+      titulo.innerText = frases[tentativas % frases.length];
+      tentativas++;
+    });
+
+    btnNao.addEventListener('click', () => {
+      titulo.innerText = "Confirmado: Hora extra voluntária registrada com sucesso!";
+      btnSim.style.display = 'none';
+      btnNao.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
+ 
